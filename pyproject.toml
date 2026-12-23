@@ -1,0 +1,26 @@
+[project]
+name = "agent-evals"
+version = "0.1.0"
+description = "A regression gate for AI agents that knows how much its own test set can detect"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["numpy==2.5.5"]
+
+[project.scripts]
+agent-evals = "agent_evals.cli:main"
+
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent_evals"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
