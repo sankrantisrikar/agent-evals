@@ -12,7 +12,7 @@ This project is a gate that answers with one of three words, and says before the
 
 1. **Tasks.** 300 synthetic tasks for a shop's support agent, in 10 families, generated from a seed. Every task has a checkable answer and a list of the actions the agent should take. 100 are the development split, 200 are held out. The split is committed before the first model run.
 2. **Tools.** Seven deterministic functions over a generated world. The same call always gives the same result.
-3. **Agent.** A plain loop: ask the model, run the tool it asks for, repeat, up to 6 model calls.
+3. **Agent.** A plain loop: ask the model, run the tool it asks for, repeat, up to 8 model calls.
 4. **Cassette.** Each model request is hashed. The answer is stored under the hash. A replay runs the real agent loop, tools and scorers again, and only the model is replaced. A changed prompt changes the hash, so a stale answer cannot be used by accident.
 5. **Scoring.** Rules only: right final answer and right actions. A judge model is optional and never feeds the gate.
 6. **Gate.** Paired by task, three outcomes.
@@ -33,7 +33,7 @@ So the two ways to be wrong each have a stated limit: blocking an unchanged agen
 |---|---|---|
 | 1 | The task is the unit, not the run | Three runs of one task are not three tasks. Counting them as such makes intervals too narrow when a change helps some tasks and hurts others |
 | 2 | The bootstrap distribution is computed exactly | `d` takes a handful of values, so the distribution of a resampled sum is a repeated convolution. No random resampling, so the same data always gives the same verdict |
-| 3 | One imaginary win and one imaginary loss are added before the bootstrap | With no flipped tasks a plain bootstrap gives an interval of zero width and would pass any candidate on a tiny suite |
+| 3 | Each end of the interval assumes one more flipped task than was seen | With no flipped tasks a plain bootstrap gives an interval of zero width and would pass any candidate on a tiny suite |
 | 4 | Exact sign-flip test on `d` | With one run per task it is exactly McNemar's exact test. With repeats it stays exact |
 | 5 | Interval is 90% two-sided | Each end is then a one-sided 95% limit, which matches the test at 0.05 |
 | 6 | Missing or extra tasks stop the comparison | An agent that crashes on hard tasks must not improve its score by losing them. A timeout or crash counts as a failed task |
@@ -51,3 +51,7 @@ Configurations: baseline; the same agent again (no-change control); a shorter pr
 ## Out of scope
 
 Hosted models, SWE-bench or other public scores, a general agent framework, human labels (a labelling page is provided, and no labels are shipped), dollar costs (the model is local, so tokens are reported).
+
+## Changes made while building
+
+- **Interval, before any model run.** The first version added one win and one loss to both ends. A simulated agent with no randomness and a true drop of 5 points on 100 tasks was then passed 13.7% of the time, against a limit of 5%: the added win pulled the lower end up. Now the lower end adds only a loss and the upper end only a win. See the last scenario in [benchmarks.md](benchmarks.md).
