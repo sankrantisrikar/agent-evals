@@ -14,7 +14,7 @@ BIN := .venv/bin
 	touch $@
 
 demo: .venv/runtime            ## replay one comparison in the terminal, then open the page
-	-$(BIN)/python -m agent_evals gate baseline short-prompt
+	@$(BIN)/python -m agent_evals gate baseline short-prompt || echo "(Exit code $$?: in CI, this would block the change.)"
 	$(BIN)/python scripts/demo.py $(DEMO_ARGS)
 
 test: .venv/dev                ## every test, including the browser
