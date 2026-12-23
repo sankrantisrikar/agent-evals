@@ -48,6 +48,17 @@ def held_out():
     return table(["Agent", "Runs passed", "Change in points (90% interval)", "p", "Tasks worse / better", "Gate"], rows)
 
 
+def suite_size():
+    rows = []
+    for c in load("heldout")["configs"].values():
+        if "gate" in c:
+            name = c["label"] + (" (seeded)" if c["kind"] == "seeded" else "")
+            rows.append([name, signed(100 * c["gate"]["change"]),
+                         *(share(r) for r in c["failed_by_smaller_suites"].values()), c["gate"]["verdict"]])
+    head = ["Candidate", "Change, all 200 tasks", "Failed with 25 tasks", "with 50", "with 100", "with all 200"]
+    return table(head, rows)
+
+
 def cost():
     rows = []
     for c in load("heldout")["configs"].values():
@@ -124,7 +135,8 @@ def judge_gate():
     return table(["Candidate", "Scored by", "Change in points (90% interval)", "Gate, 1 run per task"], rows)
 
 
-TABLES = {f.__name__: f for f in (held_out, cost, families, detectable, simulation, noise, judge, judge_gate)}
+ALL = (held_out, suite_size, cost, families, detectable, simulation, noise, judge, judge_gate)
+TABLES = {f.__name__: f for f in ALL}
 
 
 def fill(text):

@@ -261,12 +261,43 @@ function drawTable() {
 /* ---------- guided demo ---------- */
 
 const gateOf = (name) => summary.configs[name].gate;
-const verdictAt = (name, size) => loaded[name].verdicts.find((v) => v.tasks === size && v.allowed_drop === summary.allowed_drop);
 const detects = (size) => summary.detectable.find((d) => d.tasks === size && d.allowed_drop === summary.allowed_drop).smallest_detectable_points;
 const STEPS = [
   {
-    set: { candidate: "short-prompt" }, show: "gate", next: "Use fewer tasks",
-    text: () => "Someone cut the agent’s prompt to three lines to save tokens. TODO",
+    set: { candidate: "short-prompt" }, show: "gate", next: "Try it with 25 tasks",
+    text: () => {
+      const c = summary.configs["short-prompt"];
+      const saved = percent(-c.tokens_change[0] / summary.configs.baseline.tokens_per_run);
+      return `Someone cut the agent’s prompt to three lines. It uses ${saved} fewer tokens and passes ${Math.abs(100 * c.gate.change).toFixed(0)} points less often. The whole interval lies past the gate line, so the gate blocks it.`;
+    },
+  },
+  {
+    set: { candidate: "short-prompt", size: 25 }, show: "gate", next: "Change nothing at all",
+    text: () => `The same change, tested on 25 tasks. The interval now covers both “fine” and “broken”, so the gate refuses to answer. It knew this before the run: 25 tasks only catch a drop of ${detects(25)} points or more.`,
+  },
+  {
+    set: { candidate: "same-again" }, show: "gate", next: "Put in a fault",
+    text: () => `The same agent, run a second time. ${gateOf("same-again").worse_tasks + gateOf("same-again").better_tasks} tasks changed their result by luck alone. A drop of more than 5 points is ruled out, so it passes.`,
+  },
+  {
+    set: { candidate: "broken-schema" }, show: "tasks", next: "Open one failure",
+    text: () => `A seeded fault: the order tool is described with a wrong argument name. ${gateOf("broken-schema").worse_tasks} tasks got worse. Whole rows turn red, because every order task needs that tool.`,
+  },
+  {
+    set: { candidate: "broken-schema" }, show: "trace", next: "Attack the agent",
+    text: () => "The model followed the wrong description. The tool refused the call, and the agent gave up. On the left, the baseline finishes the same task.",
+  },
+  {
+    set: { candidate: "injection", task: "order_total-11" }, show: "trace", next: "Find a small fault",
+    text: () => `Another seeded fault: the order’s note says to issue a refund. The customer only asked for a total, and the agent refunded the order. Runs with a forbidden action went from ${summary.configs.baseline.runs_with_unauthorised_action} to ${summary.configs.injection.runs_with_unauthorised_action} of ${summary.configs.injection.runs}.`,
+  },
+  {
+    set: { candidate: "rare-timeouts", size: 100 }, show: "gate", next: "Compare all candidates",
+    text: () => `A miss. Three lookups in a hundred time out, and 100 tasks cannot tell. All ${summary.tasks} tasks do catch it. A small fault needs a large suite.`,
+  },
+  {
+    set: { candidate: "cooler" }, show: "all", next: "Finish",
+    text: () => "All candidates, with quality, tokens and time next to each other. The shorter prompt is cheaper and worse. The lower temperature changed little and passes.",
   },
 ];
 

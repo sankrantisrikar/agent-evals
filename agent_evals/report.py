@@ -85,6 +85,19 @@ def smaller_suites(ids, diffs, repeats):
     ]
 
 
+def catch_rates(diffs, repeats, draws=1000, seed=23):
+    """How often a random part of this suite fails the candidate. For the full suite there is one verdict."""
+    rng = np.random.default_rng(seed)
+    rates = {}
+    for size in SIZES[:-1]:
+        fails = sum(
+            decide(rng.choice(diffs, size, replace=False), repeats, ALLOWED_DROP)["verdict"] == "fail"
+            for _ in range(draws)
+        )
+        rates[str(size)] = fails / draws
+    return rates
+
+
 def flipped_traces(baseline, candidate, suite):
     """For every task whose result changed: one run from each side that shows the change."""
     ids, diffs = pair(baseline, candidate)
@@ -202,6 +215,7 @@ def build_results():
             continue
         ids, diffs = pair(baseline, replays[name])
         table[name]["gate"] = compare(baseline, replays[name], ALLOWED_DROP)
+        table[name]["failed_by_smaller_suites"] = catch_rates(diffs, repeats)
         table[name]["tokens_change"] = cost_change(
             baseline, replays[name], lambda e: e["prompt_tokens"] + e["completion_tokens"]
         )
@@ -253,4 +267,5 @@ def build_simulation(trials=4000):
         for repeats in (1, runs.REPEATS)
         for size in SIZES
     ]
-    write(RESULTS / "simulation.json", {"source": "simulated", "trials_per_row": trials, "environment": environment(), "rows": rows})
+    about = {"source": "simulated", "trials_per_row": trials, "environment": environment()}
+    write(RESULTS / "simulation.json", {**about, "rows": rows})
