@@ -105,11 +105,16 @@ def simulation():
 
 def noise():
     n = load("noise")
-    s = n["verdict_share"]
-    rows = [[share(s["pass"]), share(s["fail"]), share(s["not enough evidence"]),
-             f"{n['spread_between_repeats_over_expected']:.2f}", f"{n['tasks_with_mixed_results']} of {n['tasks']}"]]
-    return table(["Pass", "Fail (false alarm)", "Not enough evidence", "Spread between repeats, 1 = independent",
-                  "Tasks that both pass and fail"], rows)
+    s, chance = n["verdict_share"], n["if_repeats_were_independent"]
+    rows = [
+        ["Recorded", share(s["pass"]), share(s["fail"]), share(s["not enough evidence"]),
+         f"{n['spread_between_repeats']:.1f}"],
+        ["Expected if repeats are independent", "", share(chance["fail_share"]), "",
+         f"{chance['spread_between_repeats']:.1f}"],
+        ["Chance of a value this high", "", share(chance["chance_of_a_fail_share_this_high"]), "",
+         share(chance["chance_of_a_spread_this_high"])],
+    ]
+    return table(["", "Pass", "Fail (false alarm)", "Not enough evidence", "Variance of passes between repeats"], rows)
 
 
 def judge():

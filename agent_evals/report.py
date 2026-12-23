@@ -171,31 +171,47 @@ def label_sample(replays, suite):
 def noise_report(run, splits=4000, seed=17):
     """False alarms on the real model: split 12 runs of one agent into two agents of 3 runs each, at random.
 
-    The splits reuse the same runs, so they are not independent and this is an estimate, not a proof.
+    The splits reuse the same runs, so their share is an estimate with a wide spread. To see how wide,
+    the same is done after shuffling each task's 12 results, which makes the repeats independent.
     """
     ids = sorted({e["task"] for e in run["episodes"]})
     passed = np.zeros((len(ids), run["repeats"]), int)
     for e in run["episodes"]:
         passed[ids.index(e["task"]), e["repeat"]] = e["passed"]
     rng = np.random.default_rng(seed)
-    half = runs.REPEATS
-    verdicts = {"pass": 0, "fail": 0, "not enough evidence": 0}
-    for _ in range(splits):
-        order = rng.permutation(run["repeats"])
-        diffs = passed[:, order[:half]].sum(axis=1) - passed[:, order[half : 2 * half]].sum(axis=1)
-        verdicts[decide(diffs, half, ALLOWED_DROP)["verdict"]] += 1
-    rate, n = passed.mean(axis=1), run["repeats"]
-    expected = (rate * (1 - rate)).sum() * n / (n - 1)
+    shares = _split_verdicts(passed, splits, rng)
+
+    spread = passed.sum(axis=0).var(ddof=1)
+    shuffled = [rng.permuted(passed, axis=1) for _ in range(2000)]
+    shuffled_spread = np.array([s.sum(axis=0).var(ddof=1) for s in shuffled])
+    shuffled_fails = np.array([_split_verdicts(s, 200, rng)["fail"] for s in shuffled[:200]])
+    rate = passed.mean(axis=1)
     return {
-        "source": "recorded", "split": run["split"], "tasks": len(ids), "runs_per_task": n,
+        "source": "recorded", "split": run["split"], "tasks": len(ids), "runs_per_task": run["repeats"],
         "allowed_drop": ALLOWED_DROP, "random_splits": splits,
-        "verdict_share": {k: v / splits for k, v in verdicts.items()},
+        "verdict_share": shares,
         "passes_in_each_repeat": passed.sum(axis=0).tolist(),
-        # About 1 when runs are independent. Clearly above 1 would mean that whole repeats drift together.
-        "spread_between_repeats_over_expected": float(passed.sum(axis=0).var(ddof=1) / expected),
         "tasks_with_mixed_results": int(((rate > 0) & (rate < 1)).sum()),
+        "spread_between_repeats": float(spread),
+        "if_repeats_were_independent": {
+            "fail_share": float(shuffled_fails.mean()),
+            "chance_of_a_fail_share_this_high": float((shuffled_fails >= shares["fail"]).mean()),
+            "spread_between_repeats": float(shuffled_spread.mean()),
+            "chance_of_a_spread_this_high": float((shuffled_spread >= spread).mean()),
+        },
         "recording": run["recording"],
     }
+
+
+def _split_verdicts(passed, splits, rng):
+    """Share of each verdict when random groups of 3 repeats play the two agents."""
+    half = runs.REPEATS
+    counts = {"pass": 0, "fail": 0, "not enough evidence": 0}
+    for _ in range(splits):
+        order = rng.permutation(passed.shape[1])
+        diffs = passed[:, order[:half]].sum(axis=1) - passed[:, order[half : 2 * half]].sum(axis=1)
+        counts[decide(diffs, half, ALLOWED_DROP)["verdict"]] += 1
+    return {verdict: count / splits for verdict, count in counts.items()}
 
 
 def build_results():

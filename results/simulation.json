@@ -1,6 +1,14 @@
 {
  "source": "simulated",
  "trials_per_row": 4000,
+ "environment": {
+  "date": "2026-12-24",
+  "commit": "62ae3dd",
+  "machine": "Darwin arm64, 10 cores",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "load_average": 4.1
+ },
  "rows": [
   {
    "scenario": "no change",

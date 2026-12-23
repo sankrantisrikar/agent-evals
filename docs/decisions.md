@@ -64,3 +64,10 @@ Hosted models, SWE-bench or other public scores, a general agent framework, huma
 - Chosen from the development baseline: 100 tasks would find a 7 point drop 80% of the time, and 200 tasks a 5 point drop.
 - Configurations as in `configs.json` at this commit. Each is run once.
 - **The no-change control failed on the development split.** The same agent, run again with other seeds, passed 192 of 300 runs against 204, and the gate said fail (p = 0.010). The rule was not changed because of it. An unchanged agent should be blocked at most 5% of the time, so one case is possible but deserves a check. The baseline will be run 12 times per development task, and the runs split at random into pairs of identical agents, to count how often the gate raises a false alarm on the real model.
+
+## After the held-out run
+
+- **Nothing in the gate, scorer or configurations changed after the held-out split was run.** The page and the tables did.
+- **The noise check did not clear the gate.** Real recordings gave 7.8% false alarms where independent runs would give about 3%, with a 1 in 10 chance of that by luck. The rule was left alone and the number is reported. A stricter test would hide it without explaining it.
+- **The share of random smaller suites that block each candidate** was added to the results after seeing them. One smaller suite per size, as on the page, depends too much on which tasks it holds.
+- **The judge stays out of the gate.** Its scores would have passed two real regressions.

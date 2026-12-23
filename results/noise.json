@@ -1,0 +1,45 @@
+{
+ "source": "recorded",
+ "split": "dev",
+ "tasks": 100,
+ "runs_per_task": 12,
+ "allowed_drop": 0.05,
+ "random_splits": 4000,
+ "verdict_share": {
+  "pass": 0.706,
+  "fail": 0.078,
+  "not enough evidence": 0.216
+ },
+ "passes_in_each_repeat": [
+  66,
+  65,
+  70,
+  70,
+  65,
+  67,
+  67,
+  69,
+  66,
+  62,
+  69,
+  65
+ ],
+ "tasks_with_mixed_results": 21,
+ "spread_between_repeats": 5.8409,
+ "if_repeats_were_independent": {
+  "fail_share": 0.0308,
+  "chance_of_a_fail_share_this_high": 0.095,
+  "spread_between_repeats": 3.5965,
+  "chance_of_a_spread_this_high": 0.088
+ },
+ "recording": {
+  "model": "qwen3-1.7b",
+  "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+  "machine": "arm64 Darwin, 4 requests at a time",
+  "recorded": "2026-12-24",
+  "load_average_at_start": 6.1,
+  "repeats": 12
+ }
+}
