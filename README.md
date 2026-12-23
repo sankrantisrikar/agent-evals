@@ -6,7 +6,7 @@ A test gate for AI agents. It tells you whether a new prompt or model made your 
 
 ![The gate blocks a shorter prompt, refuses to answer with 25 tasks, passes an unchanged agent, then shows a broken tool and an injected refund](docs/media/demo.gif)
 
-This is a 88-second recording of the page running locally ([video](docs/media/demo.mp4)). You can also [click through it](https://sankrantisrikar.github.io/agent-evals/demo/). The model's answers are recorded in both. The statistics are worked out from them.
+This is an 88-second recording of the page running locally ([video](docs/media/demo.mp4)). You can also [click through it](https://sankrantisrikar.github.io/agent-evals/demo/). The model's answers are recorded in both. The statistics are worked out from them.
 
 ```bash
 git clone https://github.com/sankrantisrikar/agent-evals.git
