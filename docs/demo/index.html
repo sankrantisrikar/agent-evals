@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Evals: did the change break the agent?</title>
+<meta name="description" content="A regression gate for AI agents that knows how much its own test set can detect.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 8h14M5 3v10' stroke='%2346357f' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<p class="replay-notice" role="note"><strong>Recorded.</strong> <span id="notice">Model answers are replayed from a recording. No model is running.</span></p>
+
+<main id="main" aria-busy="true">
+  <header>
+    <h1>Did the change break the agent?</h1>
+    <p class="lead">Two versions of a shop’s support agent did the same tasks. The gate says pass, fail or not enough evidence, and says how small a drop it could have seen.</p>
+    <button id="start" class="primary" disabled>Start the guided demo</button>
+  </header>
+
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <p id="loading" class="soft">Loading the recorded results…</p>
+
+  <div id="app" hidden>
+    <form id="controls" aria-label="Comparison">
+      <label>Compare the baseline with <select id="candidate"></select></label>
+      <label>Tasks used <select id="size"></select></label>
+      <label>Allowed drop <select id="drop"></select></label>
+    </form>
+    <p id="about" class="soft"></p>
+
+    <section id="gate" class="sheet" aria-labelledby="gate-title">
+      <h2 id="gate-title" class="sr">Verdict</h2>
+      <div id="verdict" role="status"></div>
+      <figure>
+        <svg id="interval" role="img" aria-labelledby="interval-text"></svg>
+        <figcaption id="interval-text"></figcaption>
+      </figure>
+      <p id="power"></p>
+    </section>
+
+    <section id="tasks" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Task by task</h2>
+      <p id="tasks-note" class="soft"></p>
+      <ul id="key" class="key"></ul>
+      <div id="map"></div>
+    </section>
+
+    <section id="trace" aria-labelledby="trace-title">
+      <h2 id="trace-title">One task, before and after</h2>
+      <div id="trace-body"></div>
+    </section>
+
+    <section id="all" aria-labelledby="all-title">
+      <h2 id="all-title">Every candidate against the baseline</h2>
+      <p id="all-note" class="soft"></p>
+      <p class="soft scroll-hint">The table scrolls sideways.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="all-title"><table id="table"></table></div>
+    </section>
+
+    <footer class="soft">
+      <p>The shop, its customers and its orders are invented. <a href="label.html">Label some runs yourself</a> to check the scoring against a person. <a href="https://github.com/sankrantisrikar/agent-evals">Code and methods</a>.</p>
+    </footer>
+  </div>
+</main>
+
+<aside id="guide" aria-label="Guided demo" hidden>
+  <p class="count"><span id="step-count"></span> <span class="tag">Recorded</span></p>
+  <p id="step-text" aria-live="polite"></p>
+  <p class="buttons"><button id="next" class="primary"></button> <button id="leave">Leave the demo</button></p>
+</aside>
+<script src="page.js"></script>
+</body>
+</html>

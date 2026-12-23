@@ -55,3 +55,12 @@ Hosted models, SWE-bench or other public scores, a general agent framework, huma
 ## Changes made while building
 
 - **Interval, before any model run.** The first version added one win and one loss to both ends. A simulated agent with no randomness and a true drop of 5 points on 100 tasks was then passed 13.7% of the time, against a limit of 5%: the added win pulled the lower end up. Now the lower end adds only a loss and the upper end only a win. See the last scenario in [benchmarks.md](benchmarks.md).
+- **Prompts and tools, on the development split.** The first baseline prompt passed 54 of 100 development tasks and the revised one 65 of 100, one run each. The changes: tell the agent to call tools at once, explain which tool comes first, and remove an example sum from the calculator's description that the smaller model kept copying. The scorer now reads only the line that holds `ANSWER:`, because the agent often adds a sentence below it. The baseline still fails every shipping task: it quotes the weight of one unit. That was left alone. A suite with only solved tasks says little.
+- **A lower temperature** was added as a third real change.
+
+## Settings frozen before the held-out split was run
+
+- 200 held-out tasks, 3 runs each, allowed drop 5 points, 90% interval, test at 0.05.
+- Chosen from the development baseline: 100 tasks would find a 7 point drop 80% of the time, and 200 tasks a 5 point drop.
+- Configurations as in `configs.json` at this commit. Each is run once.
+- **The no-change control failed on the development split.** The same agent, run again with other seeds, passed 192 of 300 runs against 204, and the gate said fail (p = 0.010). The rule was not changed because of it. An unchanged agent should be blocked at most 5% of the time, so one case is possible but deserves a check. The baseline will be run 12 times per development task, and the runs split at random into pairs of identical agents, to count how often the gate raises a false alarm on the real model.

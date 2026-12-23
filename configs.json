@@ -26,5 +26,7 @@
   "about": "Three lookups in a hundred time out, every time they are tried."},
  "garbled-output": {"label": "Garbled tool output", "kind": "seeded", "model": "qwen3-1.7b", "prompt": "baseline.txt",
   "faults": {"garbled": {"tools": ["get_order", "find_product"], "rate": 0.2}},
-  "about": "One lookup in five returns only the first third of its JSON."}
+  "about": "One lookup in five returns only the first third of its JSON."},
+ "noise-check": {"label": "Baseline, 12 runs per task", "kind": "noise", "model": "qwen3-1.7b", "prompt": "baseline.txt",
+  "about": "The baseline on the development tasks, 12 times each, to measure real false alarms."}
 }

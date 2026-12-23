@@ -16,9 +16,9 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from agent_evals import runs  # noqa: E402
+from agent_evals import judge, runs, tasks  # noqa: E402
 from agent_evals.agent import load_configs  # noqa: E402
-from agent_evals.model import LiveModel  # noqa: E402
+from agent_evals.model import LiveModel, Recorder  # noqa: E402
 
 MODELS = {
     "qwen3-1.7b": (
@@ -69,7 +69,8 @@ def main():
     parser.add_argument("--server", required=True)
     parser.add_argument("--models", required=True, type=Path)
     parser.add_argument("--split", choices=("dev", "heldout"), required=True)
-    parser.add_argument("--configs", nargs="+", required=True)
+    parser.add_argument("--configs", nargs="+", default=[])
+    parser.add_argument("--judge", action="store_true", help="judge the first repeat of recorded runs")
     parser.add_argument("--repeats", type=int, default=runs.REPEATS)
     args = parser.parse_args()
     version = subprocess.run([args.server, "--version"], capture_output=True, text=True)
@@ -77,18 +78,37 @@ def main():
 
     configs = load_configs()
     for model in dict.fromkeys(configs[c]["model"] for c in args.configs):
-        file, source, digest = MODELS[model]
-        with Server(args.server, args.models / file) as url:
+        with Server(args.server, args.models / MODELS[model][0]) as url:
             for name in (c for c in args.configs if configs[c]["model"] == model):
                 start = time.time()
-                about = {
-                    "model": model, "model_source": source, "model_sha256": digest, "llama_cpp": build,
-                    "machine": f"{platform.machine()} {platform.system()}, 4 requests at a time",
-                    "recorded": datetime.date.today().isoformat(),
-                    "load_average_at_start": round(os.getloadavg()[0], 1),
-                }  # fmt: skip
+                about = describe(model, build)
                 result = runs.record(args.split, name, LiveModel(url), about, args.repeats, WORKERS)
                 report(name, result, time.time() - start)
+
+    if args.judge:
+        with Server(args.server, args.models / MODELS[judge.MODEL][0]) as url:
+            record_judge(args.split, Recorder(LiveModel(url)), describe(judge.MODEL, build))
+
+
+def describe(model, build):
+    return {
+        "model": model,
+        "model_source": MODELS[model][1],
+        "model_sha256": MODELS[model][2],
+        "llama_cpp": build,
+        "machine": f"{platform.machine()} {platform.system()}, {WORKERS} requests at a time",
+        "recorded": datetime.date.today().isoformat(),
+        "load_average_at_start": round(os.getloadavg()[0], 1),
+    }
+
+
+def record_judge(split, recorder, about):
+    suite = {t["id"]: t for t in tasks.load(split)[1]}
+    for name in judge.CONFIGS:
+        episodes = [e for e in runs.replay(split, name)["episodes"] if e["repeat"] == 0]
+        labels = [judge.ask_judge(suite[e["task"]], e, recorder) for e in episodes]
+        print(name, judge.agreement([e["passed"] for e in episodes], labels), flush=True)
+    recorder.save(runs.cassette_path(split, "judge"), about)
 
 
 def report(name, result, seconds):
