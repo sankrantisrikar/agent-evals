@@ -23,7 +23,7 @@ def encode(video):
     palette = "[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle"
     subprocess.run(
         [ffmpeg, "-y", "-loglevel", "error", "-i", video, "-vf",
-         f"fps=2,scale=900:-1:flags=lanczos,split[a][b];{palette}", MEDIA / "demo.gif"], check=True)
+         f"fps=1,scale=860:-1:flags=lanczos,split[a][b];{palette}", MEDIA / "demo.gif"], check=True)
 
 
 def main():
