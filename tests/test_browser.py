@@ -101,7 +101,8 @@ def test_choices_change_the_verdict(page, site):
 
 def test_a_changed_task_opens_with_the_keyboard(page, site):
     open_page(page, site)
-    changed = page.locator("#map button[aria-pressed=false]").first
+    name = page.locator("#map button[aria-pressed=false]").first.get_attribute("aria-label")
+    changed = page.get_by_role("button", name=name)
     changed.focus()
     page.keyboard.press("Enter")
     expect(changed).to_have_attribute("aria-pressed", "true")

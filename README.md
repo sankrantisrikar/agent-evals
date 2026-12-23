@@ -58,7 +58,11 @@ How often a smaller test set would have blocked the same candidates (1,000 rando
 <!-- table: suite_size -->
 <!-- end -->
 
-RESULT_NOTES
+- The gate blocked all six seeded faults and passed the unchanged agent.
+- **Small suites miss real damage.** With 25 tasks, the shorter prompt that costs 14 points is blocked only 3 times in 10. The rare timeouts are missed most of the time even with 100 tasks.
+- With all 200 tasks, the suite catches a drop of 5 points 80% of the time (simulated from the recorded baseline). The rare timeouts cost less than that, so catching them was partly luck.
+- **An AI judge would have let both bad changes through.** The same model, asked whether each run was correct, caught 95 of 336 wrong runs. Scored by it, the gate passed the shorter prompt and the smaller model.
+- NOISE_README
 
 Methods, all tables and raw files: [docs/benchmarks.md](docs/benchmarks.md).
 
@@ -92,12 +96,12 @@ The statistics are checked against full listings, against random resampling, and
 ## Limitations
 
 - The tasks are synthetic and come from 10 templates. The intervals speak about more tasks like these, not about real customers.
-- The gate compares with the old agent. It does not say that the old one is good: this baseline refunds or cancels something it should not in BASE_FORBIDDEN of 600 runs.
-- One average can hide a trade. ORDER_TOTAL_NOTE
+- The gate compares with the old agent. It does not say that the old one is good: this baseline refunds or cancels something it should not in 60 of 600 runs.
+- One average can hide a trade. The shorter prompt fails the gate, yet passes 58 of 60 order-total runs against 19 before.
 - Several candidates were tested against one suite with no correction. Each has its own 5% chance of a false alarm.
 - The model is small. Results say nothing about larger ones.
 - Times come from a shared laptop and are rough. Tool timeouts are simulated: nothing waits.
-- No person has labelled any run. The optional judge model is measured against the rules, and never decides. JUDGE_LINE You can add human labels with the [labelling page](https://sankrantisrikar.github.io/agent-evals/demo/label.html).
+- No person has labelled any run. The optional judge model is measured against the rules, and never decides. It agreed with the rules in only 52% of runs. You can add human labels with the [labelling page](https://sankrantisrikar.github.io/agent-evals/demo/label.html).
 
 ## Use it with your own agent
 

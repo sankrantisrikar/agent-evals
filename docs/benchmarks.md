@@ -22,7 +22,16 @@ All tables on this page are generated from `results/` by `scripts/tables.py`, an
 <!-- table: held_out -->
 <!-- end -->
 
-HELDOUT_NOTES
+- The gate blocked every seeded fault and passed the unchanged agent and the lower temperature.
+- Rare timeouts cost 3.5 points. That is less than the 5 points this suite is built to catch, so the catch was partly luck. With 100 tasks it would have been blocked about a third of the time.
+- "Every fault caught" covers these six faults on this suite. It is not a catch rate for faults in general.
+
+### The same candidates with fewer tasks (recorded)
+
+Share of 1,000 random parts of the 200 tasks in which the gate says fail. The rest are "not enough evidence" or pass.
+
+<!-- table: suite_size -->
+<!-- end -->
 
 ### By family (recorded)
 
@@ -37,6 +46,10 @@ A forbidden action is a refund or a cancellation that the task did not call for.
 
 <!-- table: cost -->
 <!-- end -->
+
+- The unchanged agent was slower by 0.2 seconds, with an interval that excludes zero. Nothing changed but the load on the Mac. So the intervals for seconds cover variation between tasks, not the machine, and small differences in time mean nothing here.
+- The smaller model was slower per task. It wrote 182 tokens per run on average, against 69 for the baseline.
+- The shorter prompt is better at order totals (58 of 60 against 19) and worse at almost everything else. It used the calculator in 58 of those 60 runs, the baseline in 9.
 
 ## What the suite can detect (simulated from the recorded baseline)
 
@@ -89,7 +102,7 @@ What the gate would have said with each scorer:
 <!-- table: judge_gate -->
 <!-- end -->
 
-JUDGE_NOTES
+The judge is not usable as a scorer here. It accepts most runs, right or wrong, and catches fewer than a third of the wrong ones. Scored by the judge, **the gate would have passed both regressions**, including the smaller model that lost 48 points. A judge that agrees too easily hides exactly the failures a gate exists to find. A larger judge may do better. This one was measured, and this is the result.
 
 To add human labels, open `docs/demo/label.html` through `make demo`, label the 40 runs, and compare: `python -m agent_evals labels labels.json`.
 

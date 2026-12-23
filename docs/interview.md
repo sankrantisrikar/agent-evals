@@ -29,7 +29,7 @@ Follow one comparison: `python -m agent_evals gate baseline short-prompt`.
 
 **What if the candidate crashes on some tasks?** A crash is a failed run. A missing run stops the comparison with exit code 3.
 
-**Can the judge model decide?** No. It is measured against rules that know the right answers. See the judge table in [benchmarks.md](benchmarks.md) for how it did.
+**Can the judge model decide?** No. It is measured against rules that know the right answers. It caught 95 of 336 wrong runs, and with its scores the gate would have passed two real regressions.
 
 **What would you change for a real product?** Tasks sampled from real traffic, a second gate for forbidden actions, and correction for testing many candidates against one suite.
 
@@ -41,4 +41,5 @@ Follow one comparison: `python -m agent_evals gate baseline short-prompt`.
 
 ## Resume bullets
 
-RESUME
+- Built a regression gate for AI agents with pass, fail and "not enough evidence" outcomes, using exact paired bootstrap intervals and a sign-flip test. On 200 held-out tasks it blocked all six seeded faults and passed an unchanged agent, with false alarms at or below 5% in simulation.
+- Showed that test-set size decides what a gate can see: 25 tasks blocked a prompt change that cost 14 points only 29% of the time, against a fail with 200 tasks. Also measured an LLM judge that caught 28% of wrong runs and would have let the change through.

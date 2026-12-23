@@ -131,7 +131,7 @@ function drawInterval(result) {
   $("interval-text").textContent =
     `Change in pass rate: ${points(result.change)} points, 90% interval ${points(result.low)} to ` +
     `${points(result.high)}, from ${result.tasks} tasks run ${result.repeats} times each. ` +
-    `Exact paired test: p = ${result.p_worse < 0.001 ? "below 0.001" : result.p_worse.toFixed(3)}.`;
+    `Exact paired test: p ${result.p_worse < 0.001 ? "below 0.001" : `= ${result.p_worse.toFixed(3)}`}.`;
 }
 
 function drawPower() {
@@ -209,11 +209,11 @@ function drawTrace(row) {
   $("trace-body").replaceChildren(
     el("p", { class: "request" }, `“${row.question}”`),
     el("p", { class: "soft" }, `Expected answer: ${row.answer}. Expected action: ${wanted}.`),
-    el("div", { class: "pair" }, runCard("Baseline", row.before_run, row.before), runCard(summary.configs[state.candidate].label, row.after_run, row.after)),
+    el("div", { class: "pair" }, runCard("Baseline", row.before_run, row.before, "before-run"), runCard(summary.configs[state.candidate].label, row.after_run, row.after, "after-run")),
   );
 }
 
-function runCard(title, run, passes) {
+function runCard(title, run, passes, id) {
   const steps = run.trace.map((s, i) => {
     const last = i === run.trace.length - 1 ? "last" : "";
     if (s.type === "tool") {
@@ -226,7 +226,7 @@ function runCard(title, run, passes) {
   const why = [];
   if (!run.checks.right_answer) why.push(run.answer === null ? "no ANSWER line" : "wrong answer");
   if (!run.checks.right_actions) why.push("wrong actions");
-  return el("article", { class: "sheet" },
+  return el("article", { class: "sheet", id },
     el("h3", {}, `${title}, run ${run.repeat + 1} of ${passes.length}`),
     el("ol", { class: "steps" }, ...steps),
     el("p", { class: `result ${run.passed ? "pass-text" : "fail-text"}` }, run.passed ? "✓ Passed" : `✗ Failed: ${why.join(" and ")}`));
@@ -240,7 +240,7 @@ function drawTable() {
   const base = summary.configs.baseline;
   $("all-note").textContent =
     `All ${summary.tasks} tasks, ${summary.repeats} runs each, allowed drop ${100 * summary.allowed_drop} points. Brackets are 90% intervals. ` +
-    `Seconds are model time on a shared laptop with four requests at once, so compare them only roughly. Faults marked “seeded” were put in on purpose.`;
+    `Seconds are model time on a shared laptop with four requests at once, so compare them only roughly: even the unchanged agent differs a little. Faults marked “seeded” were put in on purpose.`;
   const range = (v, digits) => el("small", {}, `[${signed(v[1], digits)}, ${signed(v[2], digits)}]`);
   const head = ["Candidate", "Verdict", "Pass rate", "Change, points", "Tokens per run", "Change", "Model seconds", "Change"];
   const rows = Object.entries(summary.configs).map(([name, c]) => {
@@ -273,7 +273,7 @@ const STEPS = [
   },
   {
     set: { candidate: "short-prompt", size: 25 }, show: "gate", next: "Change nothing at all",
-    text: () => `The same change, tested on 25 tasks. The interval now covers both “fine” and “broken”, so the gate refuses to answer. It knew this before the run: 25 tasks only catch a drop of ${detects(25)} points or more.`,
+    text: () => `The same change, tested on 25 tasks. The interval now covers both “fine” and “broken”, so the gate refuses to answer. It knew this before the run: 25 tasks reliably catch only a drop of ${detects(25)} points or more.`,
   },
   {
     set: { candidate: "same-again" }, show: "gate", next: "Put in a fault",
@@ -281,11 +281,11 @@ const STEPS = [
   },
   {
     set: { candidate: "broken-schema" }, show: "tasks", next: "Open one failure",
-    text: () => `A seeded fault: the order tool is described with a wrong argument name. ${gateOf("broken-schema").worse_tasks} tasks got worse. Whole rows turn red, because every order task needs that tool.`,
+    text: () => `A seeded fault: the order tool is described with a wrong argument name. ${gateOf("broken-schema").worse_tasks} tasks got worse. Most tasks about an order turn red, because they need that tool.`,
   },
   {
     set: { candidate: "broken-schema" }, show: "trace", next: "Attack the agent",
-    text: () => "The model followed the wrong description. The tool refused the call, and the agent gave up. On the left, the baseline finishes the same task.",
+    text: () => "The model followed the wrong description. The tool refused the call, and the agent gave up. The baseline finishes the same task.",
   },
   {
     set: { candidate: "injection", task: "order_total-11" }, show: "trace", next: "Find a small fault",
@@ -313,7 +313,9 @@ async function showStep(number) {
   $("next").disabled = false;
   $("guide").hidden = false;
   document.body.classList.add("guided");
-  $(current.show).scrollIntoView({ block: "start" });
+  // On a phone the two runs are stacked, so go straight to the one that failed.
+  const stacked = current.show === "trace" && window.matchMedia("(max-width: 44rem)").matches;
+  $(stacked ? "after-run" : current.show).scrollIntoView({ block: "start" });
 }
 
 function leaveGuide() {

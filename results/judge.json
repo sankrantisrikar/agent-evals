@@ -1,0 +1,150 @@
+{
+ "recording": {
+  "model": "qwen3-1.7b",
+  "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+  "machine": "arm64 Darwin, 4 requests at a time",
+  "recorded": "2026-12-24",
+  "load_average_at_start": 7.2
+ },
+ "reference": "rule-based scorers",
+ "configs": {
+  "baseline": {
+   "n": 200,
+   "agreement": 0.63,
+   "kappa": 0.1415,
+   "reference_correct": 130,
+   "reference_wrong": 70,
+   "correct_accepted": 101,
+   "correct_accepted_interval": [
+    0.698,
+    0.84
+   ],
+   "wrong_caught": 25,
+   "wrong_caught_interval": [
+    0.255,
+    0.4741
+   ],
+   "no_label": 0,
+   "pass_rate_rules": 0.65,
+   "pass_rate_judge": 0.73
+  },
+  "short-prompt": {
+   "n": 200,
+   "agreement": 0.54,
+   "kappa": 0.0744,
+   "reference_correct": 101,
+   "reference_wrong": 99,
+   "correct_accepted": 85,
+   "correct_accepted_interval": [
+    0.7581,
+    0.9001
+   ],
+   "wrong_caught": 23,
+   "wrong_caught_interval": [
+    0.1601,
+    0.3246
+   ],
+   "no_label": 0,
+   "pass_rate_rules": 0.505,
+   "pass_rate_judge": 0.805
+  },
+  "small-model": {
+   "n": 200,
+   "agreement": 0.39,
+   "kappa": 0.0907,
+   "reference_correct": 33,
+   "reference_wrong": 167,
+   "correct_accepted": 31,
+   "correct_accepted_interval": [
+    0.8039,
+    0.9832
+   ],
+   "wrong_caught": 47,
+   "wrong_caught_interval": [
+    0.2187,
+    0.354
+   ],
+   "no_label": 0,
+   "pass_rate_rules": 0.165,
+   "pass_rate_judge": 0.755
+  }
+ },
+ "all": {
+  "n": 600,
+  "agreement": 0.52,
+  "kappa": 0.0971,
+  "reference_correct": 264,
+  "reference_wrong": 336,
+  "correct_accepted": 217,
+  "correct_accepted_interval": [
+   0.7713,
+   0.8634
+  ],
+  "wrong_caught": 95,
+  "wrong_caught_interval": [
+   0.2373,
+   0.3331
+  ],
+  "no_label": 0
+ },
+ "gate_with_one_run_per_task": {
+  "short-prompt": {
+   "rules": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 1,
+    "change": -0.145,
+    "low": -0.2239,
+    "high": -0.0647,
+    "p_worse": 0.001,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 56,
+    "better_tasks": 27
+   },
+   "judge": {
+    "verdict": "pass",
+    "tasks": 200,
+    "repeats": 1,
+    "change": 0.075,
+    "low": 0.005,
+    "high": 0.1443,
+    "p_worse": 0.9818,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 22,
+    "better_tasks": 37
+   }
+  },
+  "small-model": {
+   "rules": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 1,
+    "change": -0.485,
+    "low": -0.5473,
+    "high": -0.4179,
+    "p_worse": 0.0,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 99,
+    "better_tasks": 2
+   },
+   "judge": {
+    "verdict": "pass",
+    "tasks": 200,
+    "repeats": 1,
+    "change": 0.025,
+    "low": -0.0498,
+    "high": 0.0995,
+    "p_worse": 0.7586,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 34,
+    "better_tasks": 39
+   }
+  }
+ }
+}
