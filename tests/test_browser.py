@@ -115,10 +115,10 @@ def test_slow_data_and_a_failed_download(page, site):
     expect(page.locator("#start")).to_be_disabled()
     page.wait_for_selector(READY)
     page.unroute("**/data/*.json")
-    page.route("**/data/injection.json", lambda route: route.fulfill(status=503))
+    page.route("**/injection.json", lambda route: route.fulfill(status=503))
     page.select_option("#candidate", "injection")
     expect(page.locator("#problem")).to_contain_text("503")
-    page.unroute("**/data/injection.json")
+    page.unroute("**/injection.json")
     page.select_option("#candidate", "small-model")
     expect(page.locator("#problem")).to_be_hidden()
 
