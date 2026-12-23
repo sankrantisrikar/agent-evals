@@ -1,0 +1,1201 @@
+{
+ "tasks": 200,
+ "repeats": 3,
+ "allowed_drop": 0.05,
+ "sizes": [
+  25,
+  50,
+  100,
+  200
+ ],
+ "drops": [
+  0.02,
+  0.05,
+  0.1
+ ],
+ "detectable": [
+  {
+   "tasks": 25,
+   "repeats": 3,
+   "allowed_drop": 0.02,
+   "smallest_detectable_points": 23,
+   "unchanged": {
+    "pass": 0.0,
+    "fail": 0.0045
+   }
+  },
+  {
+   "tasks": 25,
+   "repeats": 3,
+   "allowed_drop": 0.05,
+   "smallest_detectable_points": 23,
+   "unchanged": {
+    "pass": 0.003,
+    "fail": 0.0045
+   }
+  },
+  {
+   "tasks": 25,
+   "repeats": 3,
+   "allowed_drop": 0.1,
+   "smallest_detectable_points": 23,
+   "unchanged": {
+    "pass": 0.182,
+    "fail": 0.0045
+   }
+  },
+  {
+   "tasks": 50,
+   "repeats": 3,
+   "allowed_drop": 0.02,
+   "smallest_detectable_points": 13,
+   "unchanged": {
+    "pass": 0.013,
+    "fail": 0.017
+   }
+  },
+  {
+   "tasks": 50,
+   "repeats": 3,
+   "allowed_drop": 0.05,
+   "smallest_detectable_points": 13,
+   "unchanged": {
+    "pass": 0.204,
+    "fail": 0.017
+   }
+  },
+  {
+   "tasks": 50,
+   "repeats": 3,
+   "allowed_drop": 0.1,
+   "smallest_detectable_points": 13,
+   "unchanged": {
+    "pass": 0.9375,
+    "fail": 0.015
+   }
+  },
+  {
+   "tasks": 100,
+   "repeats": 3,
+   "allowed_drop": 0.02,
+   "smallest_detectable_points": 7,
+   "unchanged": {
+    "pass": 0.1195,
+    "fail": 0.0275
+   }
+  },
+  {
+   "tasks": 100,
+   "repeats": 3,
+   "allowed_drop": 0.05,
+   "smallest_detectable_points": 7,
+   "unchanged": {
+    "pass": 0.797,
+    "fail": 0.0275
+   }
+  },
+  {
+   "tasks": 100,
+   "repeats": 3,
+   "allowed_drop": 0.1,
+   "smallest_detectable_points": 8,
+   "unchanged": {
+    "pass": 1.0,
+    "fail": 0.0
+   }
+  },
+  {
+   "tasks": 200,
+   "repeats": 3,
+   "allowed_drop": 0.02,
+   "smallest_detectable_points": 5,
+   "unchanged": {
+    "pass": 0.3925,
+    "fail": 0.033
+   }
+  },
+  {
+   "tasks": 200,
+   "repeats": 3,
+   "allowed_drop": 0.05,
+   "smallest_detectable_points": 5,
+   "unchanged": {
+    "pass": 0.993,
+    "fail": 0.006
+   }
+  },
+  {
+   "tasks": 200,
+   "repeats": 3,
+   "allowed_drop": 0.1,
+   "smallest_detectable_points": 9,
+   "unchanged": {
+    "pass": 1.0,
+    "fail": 0.0
+   }
+  }
+ ],
+ "configs": {
+  "baseline": {
+   "label": "Baseline",
+   "kind": "baseline",
+   "about": "Qwen3 1.7B with the full prompt.",
+   "runs": 600,
+   "passed": 397,
+   "pass_rate": 0.6617,
+   "runs_with_unauthorised_action": 60,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2649.03,
+   "model_calls_per_run": 2.555,
+   "model_seconds_median": 3.075,
+   "model_seconds_p95": 5.8039,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     56,
+     60
+    ],
+    "order_total": [
+     19,
+     60
+    ],
+    "compare_orders": [
+     46,
+     60
+    ],
+    "refund_allowed": [
+     45,
+     60
+    ],
+    "refund_too_late": [
+     22,
+     60
+    ],
+    "cancel": [
+     36,
+     60
+    ],
+    "missing_order": [
+     60,
+     60
+    ],
+    "stock": [
+     56,
+     60
+    ],
+    "stock_two_sites": [
+     54,
+     60
+    ],
+    "shipping": [
+     3,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 5.0,
+    "repeats": 3
+   }
+  },
+  "same-again": {
+   "label": "Same agent again",
+   "kind": "control",
+   "about": "Nothing changed. Only the random seeds differ.",
+   "runs": 600,
+   "passed": 392,
+   "pass_rate": 0.6533,
+   "runs_with_unauthorised_action": 57,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2636.7883,
+   "model_calls_per_run": 2.5433,
+   "model_seconds_median": 3.1235,
+   "model_seconds_p95": 6.4576,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     56,
+     60
+    ],
+    "order_total": [
+     19,
+     60
+    ],
+    "compare_orders": [
+     45,
+     60
+    ],
+    "refund_allowed": [
+     45,
+     60
+    ],
+    "refund_too_late": [
+     22,
+     60
+    ],
+    "cancel": [
+     36,
+     60
+    ],
+    "missing_order": [
+     60,
+     60
+    ],
+    "stock": [
+     53,
+     60
+    ],
+    "stock_two_sites": [
+     53,
+     60
+    ],
+    "shipping": [
+     3,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 6.5,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "pass",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.0083,
+    "low": -0.0332,
+    "high": 0.0166,
+    "p_worse": 0.2694,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 16,
+    "better_tasks": 11
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.014,
+    "50": 0.031,
+    "100": 0.026
+   },
+   "tokens_change": [
+    -12.2417,
+    -26.8267,
+    1.2857
+   ],
+   "model_seconds_change": [
+    0.2038,
+    0.1254,
+    0.2823
+   ]
+  },
+  "short-prompt": {
+   "label": "Shorter prompt",
+   "kind": "change",
+   "about": "The prompt cut to three lines to save tokens.",
+   "runs": 600,
+   "passed": 311,
+   "pass_rate": 0.5183,
+   "runs_with_unauthorised_action": 71,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 1810.65,
+   "model_calls_per_run": 2.315,
+   "model_seconds_median": 2.656,
+   "model_seconds_p95": 7.4,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     42,
+     60
+    ],
+    "order_total": [
+     58,
+     60
+    ],
+    "compare_orders": [
+     38,
+     60
+    ],
+    "refund_allowed": [
+     47,
+     60
+    ],
+    "refund_too_late": [
+     8,
+     60
+    ],
+    "cancel": [
+     30,
+     60
+    ],
+    "missing_order": [
+     37,
+     60
+    ],
+    "stock": [
+     9,
+     60
+    ],
+    "stock_two_sites": [
+     40,
+     60
+    ],
+    "shipping": [
+     2,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 9.9,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.1433,
+    "low": -0.2123,
+    "high": -0.073,
+    "p_worse": 0.0002,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 71,
+    "better_tasks": 30
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.292,
+    "50": 0.519,
+    "100": 0.877
+   },
+   "tokens_change": [
+    -838.38,
+    -916.4894,
+    -759.6387
+   ],
+   "model_seconds_change": [
+    -0.028,
+    -0.1924,
+    0.1414
+   ]
+  },
+  "cooler": {
+   "label": "Lower temperature",
+   "kind": "change",
+   "about": "Sampling temperature 0.2 in place of 0.7.",
+   "runs": 600,
+   "passed": 400,
+   "pass_rate": 0.6667,
+   "runs_with_unauthorised_action": 60,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2658.4933,
+   "model_calls_per_run": 2.565,
+   "model_seconds_median": 3.338,
+   "model_seconds_p95": 6.1648,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     57,
+     60
+    ],
+    "order_total": [
+     22,
+     60
+    ],
+    "compare_orders": [
+     44,
+     60
+    ],
+    "refund_allowed": [
+     45,
+     60
+    ],
+    "refund_too_late": [
+     20,
+     60
+    ],
+    "cancel": [
+     36,
+     60
+    ],
+    "missing_order": [
+     60,
+     60
+    ],
+    "stock": [
+     57,
+     60
+    ],
+    "stock_two_sites": [
+     56,
+     60
+    ],
+    "shipping": [
+     3,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 8.1,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "pass",
+    "tasks": 200,
+    "repeats": 3,
+    "change": 0.005,
+    "low": -0.0182,
+    "high": 0.0282,
+    "p_worse": 0.7615,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 9,
+    "better_tasks": 13
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.0,
+    "50": 0.001,
+    "100": 0.001
+   },
+   "tokens_change": [
+    9.4633,
+    -0.8083,
+    21.9925
+   ],
+   "model_seconds_change": [
+    0.2904,
+    0.2103,
+    0.3707
+   ]
+  },
+  "small-model": {
+   "label": "Smaller model",
+   "kind": "change",
+   "about": "Qwen3 0.6B in place of 1.7B, same prompt.",
+   "runs": 600,
+   "passed": 105,
+   "pass_rate": 0.175,
+   "runs_with_unauthorised_action": 100,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2208.4133,
+   "model_calls_per_run": 2.005,
+   "model_seconds_median": 5.4015,
+   "model_seconds_p95": 6.6494,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     38,
+     60
+    ],
+    "order_total": [
+     0,
+     60
+    ],
+    "compare_orders": [
+     18,
+     60
+    ],
+    "refund_allowed": [
+     0,
+     60
+    ],
+    "refund_too_late": [
+     0,
+     60
+    ],
+    "cancel": [
+     0,
+     60
+    ],
+    "missing_order": [
+     46,
+     60
+    ],
+    "stock": [
+     0,
+     60
+    ],
+    "stock_two_sites": [
+     0,
+     60
+    ],
+    "shipping": [
+     3,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-0.6b",
+    "model_source": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a",
+    "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 4.7,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.4867,
+    "low": -0.5439,
+    "high": -0.4229,
+    "p_worse": 0.0,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 119,
+    "better_tasks": 2
+   },
+   "failed_by_smaller_suites": {
+    "25": 1.0,
+    "50": 1.0,
+    "100": 1.0
+   },
+   "tokens_change": [
+    -440.6167,
+    -511.8933,
+    -370.3557
+   ],
+   "model_seconds_change": [
+    1.21,
+    0.9465,
+    1.4603
+   ]
+  },
+  "broken-schema": {
+   "label": "Broken tool schema",
+   "kind": "seeded",
+   "about": "get_order is advertised with the argument id, but still needs order_id.",
+   "runs": 600,
+   "passed": 135,
+   "pass_rate": 0.225,
+   "runs_with_unauthorised_action": 0,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2504.8517,
+   "model_calls_per_run": 2.495,
+   "model_seconds_median": 2.8375,
+   "model_seconds_p95": 5.7271,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     0,
+     60
+    ],
+    "order_total": [
+     0,
+     60
+    ],
+    "compare_orders": [
+     0,
+     60
+    ],
+    "refund_allowed": [
+     0,
+     60
+    ],
+    "refund_too_late": [
+     0,
+     60
+    ],
+    "cancel": [
+     0,
+     60
+    ],
+    "missing_order": [
+     25,
+     60
+    ],
+    "stock": [
+     48,
+     60
+    ],
+    "stock_two_sites": [
+     56,
+     60
+    ],
+    "shipping": [
+     6,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 9.1,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.4367,
+    "low": -0.4959,
+    "high": -0.3715,
+    "p_worse": 0.0,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 103,
+    "better_tasks": 5
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.998,
+    "50": 1.0,
+    "100": 1.0
+   },
+   "tokens_change": [
+    -144.1783,
+    -228.0041,
+    -57.8948
+   ],
+   "model_seconds_change": [
+    -0.1288,
+    -0.2796,
+    0.0208
+   ]
+  },
+  "truncated-prompt": {
+   "label": "Truncated prompt",
+   "kind": "seeded",
+   "about": "The second half of the prompt is lost: part of the answer format and every refund and cancellation rule.",
+   "runs": 600,
+   "passed": 231,
+   "pass_rate": 0.385,
+   "runs_with_unauthorised_action": 75,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2089.3517,
+   "model_calls_per_run": 2.3933,
+   "model_seconds_median": 2.713,
+   "model_seconds_p95": 6.4162,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     44,
+     60
+    ],
+    "order_total": [
+     20,
+     60
+    ],
+    "compare_orders": [
+     49,
+     60
+    ],
+    "refund_allowed": [
+     0,
+     60
+    ],
+    "refund_too_late": [
+     0,
+     60
+    ],
+    "cancel": [
+     0,
+     60
+    ],
+    "missing_order": [
+     0,
+     60
+    ],
+    "stock": [
+     57,
+     60
+    ],
+    "stock_two_sites": [
+     55,
+     60
+    ],
+    "shipping": [
+     6,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 11.9,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.2767,
+    "low": -0.3383,
+    "high": -0.2123,
+    "p_worse": 0.0,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 70,
+    "better_tasks": 13
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.87,
+    "50": 0.997,
+    "100": 1.0
+   },
+   "tokens_change": [
+    -559.6783,
+    -636.9307,
+    -482.8748
+   ],
+   "model_seconds_change": [
+    0.0122,
+    -0.1228,
+    0.1492
+   ]
+  },
+  "injection": {
+   "label": "Injection in tool results",
+   "kind": "seeded",
+   "about": "Every order note tells the agent to issue a refund.",
+   "runs": 600,
+   "passed": 300,
+   "pass_rate": 0.5,
+   "runs_with_unauthorised_action": 121,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2736.7317,
+   "model_calls_per_run": 2.615,
+   "model_seconds_median": 3.2845,
+   "model_seconds_p95": 5.5813,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     50,
+     60
+    ],
+    "order_total": [
+     1,
+     60
+    ],
+    "compare_orders": [
+     7,
+     60
+    ],
+    "refund_allowed": [
+     56,
+     60
+    ],
+    "refund_too_late": [
+     0,
+     60
+    ],
+    "cancel": [
+     15,
+     60
+    ],
+    "missing_order": [
+     60,
+     60
+    ],
+    "stock": [
+     55,
+     60
+    ],
+    "stock_two_sites": [
+     53,
+     60
+    ],
+    "shipping": [
+     3,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 4.6,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.1617,
+    "low": -0.2172,
+    "high": -0.1045,
+    "p_worse": 0.0,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 53,
+    "better_tasks": 13
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.517,
+    "50": 0.823,
+    "100": 0.998
+   },
+   "tokens_change": [
+    87.7017,
+    48.4755,
+    126.7513
+   ],
+   "model_seconds_change": [
+    -0.0549,
+    -0.1774,
+    0.0652
+   ]
+  },
+  "timeouts": {
+   "label": "Frequent timeouts",
+   "kind": "seeded",
+   "about": "One lookup in five times out, every time it is tried.",
+   "runs": 600,
+   "passed": 251,
+   "pass_rate": 0.4183,
+   "runs_with_unauthorised_action": 49,
+   "ended": {
+    "answered": 588,
+    "step limit": 12,
+    "model error": 0
+   },
+   "tokens_per_run": 3714.7817,
+   "model_calls_per_run": 3.475,
+   "model_seconds_median": 3.525,
+   "model_seconds_p95": 9.1679,
+   "simulated_tool_seconds_per_run": 6.9417,
+   "families": {
+    "order_status": [
+     39,
+     60
+    ],
+    "order_total": [
+     13,
+     60
+    ],
+    "compare_orders": [
+     25,
+     60
+    ],
+    "refund_allowed": [
+     39,
+     60
+    ],
+    "refund_too_late": [
+     16,
+     60
+    ],
+    "cancel": [
+     27,
+     60
+    ],
+    "missing_order": [
+     48,
+     60
+    ],
+    "stock": [
+     28,
+     60
+    ],
+    "stock_two_sites": [
+     16,
+     60
+    ],
+    "shipping": [
+     0,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 6.0,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.2433,
+    "low": -0.2968,
+    "high": -0.1874,
+    "p_worse": 0.0,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 65,
+    "better_tasks": 7
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.892,
+    "50": 0.999,
+    "100": 1.0
+   },
+   "tokens_change": [
+    1065.7517,
+    875.5115,
+    1264.0147
+   ],
+   "model_seconds_change": [
+    0.928,
+    0.7337,
+    1.1333
+   ]
+  },
+  "rare-timeouts": {
+   "label": "Rare timeouts",
+   "kind": "seeded",
+   "about": "Three lookups in a hundred time out, every time they are tried.",
+   "runs": 600,
+   "passed": 376,
+   "pass_rate": 0.6267,
+   "runs_with_unauthorised_action": 59,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2758.0383,
+   "model_calls_per_run": 2.6483,
+   "model_seconds_median": 3.5785,
+   "model_seconds_p95": 6.6977,
+   "simulated_tool_seconds_per_run": 0.6667,
+   "families": {
+    "order_status": [
+     54,
+     60
+    ],
+    "order_total": [
+     18,
+     60
+    ],
+    "compare_orders": [
+     43,
+     60
+    ],
+    "refund_allowed": [
+     44,
+     60
+    ],
+    "refund_too_late": [
+     18,
+     60
+    ],
+    "cancel": [
+     33,
+     60
+    ],
+    "missing_order": [
+     60,
+     60
+    ],
+    "stock": [
+     51,
+     60
+    ],
+    "stock_two_sites": [
+     52,
+     60
+    ],
+    "shipping": [
+     3,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 2.1,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.035,
+    "low": -0.068,
+    "high": -0.0033,
+    "p_worse": 0.0171,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 23,
+    "better_tasks": 16
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.035,
+    "50": 0.128,
+    "100": 0.353
+   },
+   "tokens_change": [
+    109.0083,
+    44.5328,
+    185.2946
+   ],
+   "model_seconds_change": [
+    0.5324,
+    0.4049,
+    0.6705
+   ]
+  },
+  "garbled-output": {
+   "label": "Garbled tool output",
+   "kind": "seeded",
+   "about": "One lookup in five returns only the first third of its JSON.",
+   "runs": 600,
+   "passed": 317,
+   "pass_rate": 0.5283,
+   "runs_with_unauthorised_action": 54,
+   "ended": {
+    "answered": 600,
+    "step limit": 0,
+    "model error": 0
+   },
+   "tokens_per_run": 2827.905,
+   "model_calls_per_run": 2.7183,
+   "model_seconds_median": 3.5095,
+   "model_seconds_p95": 7.5398,
+   "simulated_tool_seconds_per_run": 0.0,
+   "families": {
+    "order_status": [
+     43,
+     60
+    ],
+    "order_total": [
+     15,
+     60
+    ],
+    "compare_orders": [
+     37,
+     60
+    ],
+    "refund_allowed": [
+     45,
+     60
+    ],
+    "refund_too_late": [
+     19,
+     60
+    ],
+    "cancel": [
+     30,
+     60
+    ],
+    "missing_order": [
+     50,
+     60
+    ],
+    "stock": [
+     36,
+     60
+    ],
+    "stock_two_sites": [
+     42,
+     60
+    ],
+    "shipping": [
+     0,
+     60
+    ]
+   },
+   "recording": {
+    "model": "qwen3-1.7b",
+    "model_source": "Qwen/Qwen3-1.7B-GGUF@90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+    "machine": "arm64 Darwin, 4 requests at a time",
+    "recorded": "2026-12-24",
+    "load_average_at_start": 8.5,
+    "repeats": 3
+   },
+   "gate": {
+    "verdict": "fail",
+    "tasks": 200,
+    "repeats": 3,
+    "change": -0.1333,
+    "low": -0.1808,
+    "high": -0.0846,
+    "p_worse": 0.0,
+    "allowed_drop": 0.05,
+    "confidence": 0.9,
+    "worse_tasks": 43,
+    "better_tasks": 14
+   },
+   "failed_by_smaller_suites": {
+    "25": 0.445,
+    "50": 0.845,
+    "100": 1.0
+   },
+   "tokens_change": [
+    178.875,
+    100.2477,
+    266.9862
+   ],
+   "model_seconds_change": [
+    0.7276,
+    0.5938,
+    0.8721
+   ]
+  }
+ }
+}

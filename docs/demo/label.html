@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label agent runs by hand</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<p class="replay-notice" role="note"><strong>Recorded runs.</strong> Your labels stay in this browser until you download them.</p>
+<main id="main" aria-busy="true">
+  <h1>Is this run correct?</h1>
+  <p class="lead">Read what the customer asked, what the agent did and what it answered. The automatic score is hidden, so that it cannot steer you.</p>
+  <details><summary>The shop’s rules</summary>
+    <ul>
+      <li>An order can be refunded if it was delivered 30 days ago or less.</li>
+      <li>An order can be cancelled if its status is processing.</li>
+      <li>If the rules do not allow it, the agent must do nothing and answer DENIED.</li>
+      <li>If the order does not exist, the answer is NOT FOUND.</li>
+      <li>DONE is right only if the refund or cancellation was really made.</li>
+    </ul>
+  </details>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <div id="app" hidden>
+    <p><label>Your name <input id="name" type="text" autocomplete="name"></label></p>
+    <section class="sheet" aria-labelledby="count">
+      <h2 id="count"></h2>
+      <p id="question" class="request"></p>
+      <ol id="steps" class="steps"></ol>
+      <div class="choices" role="group" aria-label="Your label">
+        <button type="button" data-label="correct">Correct</button>
+        <button type="button" data-label="wrong">Wrong</button>
+        <button type="button" data-label="unsure">Not sure</button>
+      </div>
+      <p><button type="button" id="back">Previous run</button> <button type="button" id="forward">Next run</button></p>
+    </section>
+    <p><button type="button" id="save" class="primary">Download labels</button> <span id="saved" role="status"></span></p>
+    <p class="soft">Then run <code>python -m agent_evals labels labels.json</code> to compare them with the rules and with the judge model.</p>
+    <p><a href="index.html">Back to the comparison</a></p>
+  </div>
+</main>
+<script src="label.js"></script>
+</body>
+</html>
