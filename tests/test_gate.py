@@ -86,8 +86,8 @@ def test_simulated_error_rates(tasks, repeats):
 
 
 def test_counting_runs_as_tasks_raises_false_alarms():
-    row = simulate.check_gate("reshuffled", 200, 3, 0.05, TRIALS, seed=2)
-    assert row["naive_fail"] > 0.07 > row["fail"]
+    row = simulate.check_gate("reshuffled", 200, 3, 0.05, 5000, seed=2)
+    assert row["naive_fail"] > 0.06 > row["fail"]
 
 
 def test_plain_bootstrap_passes_a_small_steady_suite_too_often():

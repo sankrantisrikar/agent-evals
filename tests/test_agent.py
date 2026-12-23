@@ -125,7 +125,7 @@ def test_calculator_refuses_anything_but_arithmetic(expression):
     ("name", "arguments"),
     [("nope", {}), ("get_order", []), ("get_order", {"id": "A-1"}), ("get_order", {"order_id": None}),
      ("get_stock", {"sku": "HP-200", "warehouse": "moon"}), ("shipping_quote", {"weight_kg": "x", "zone": "local"})],
-)  # fmt: skip
+)
 def test_bad_calls_return_errors(name, arguments):
     text, _ = Toolbox(WORLD).call(name, arguments)
     assert "error" in json.loads(text)

@@ -10,8 +10,9 @@ TASK_MIX = (0.8, 0.4)
 
 
 def draw_diffs(rng, before, after, repeats):
-    """Run both agents on every task and return the differences in passes."""
-    return rng.binomial(repeats, after) - rng.binomial(repeats, before)
+    """Run both agents on every task. One row per task, one column per repeat: 1 better, -1 worse, 0 same."""
+    shape = (len(before), repeats)
+    return (rng.random(shape) < after[:, None]).astype(int) - (rng.random(shape) < before[:, None])
 
 
 def no_change(rng, tasks, _):
@@ -48,12 +49,6 @@ SCENARIOS = {
 }
 
 
-def runs_as_units_p(diffs, repeats):
-    """The mistake to avoid: treat every run as its own task. Used only for comparison."""
-    singles = np.concatenate([np.sign(d) * np.ones(abs(d), int) for d in diffs])
-    return sign_flip_p(singles) if len(singles) else 1.0
-
-
 def check_gate(scenario, tasks, repeats, allowed_drop, trials, seed):
     """Share of simulated comparisons with each outcome, for a known true change."""
     rng = np.random.default_rng(seed)
@@ -62,7 +57,8 @@ def check_gate(scenario, tasks, repeats, allowed_drop, trials, seed):
     )
     for _ in range(trials):
         before, after, truth = SCENARIOS[scenario](rng, tasks, allowed_drop)
-        diffs = draw_diffs(rng, before, after, repeats)
+        by_run = draw_diffs(rng, before, after, repeats)
+        diffs = by_run.sum(axis=1)
         result = decide(diffs, repeats, allowed_drop)
         low_ok, high_ok = result["low"] <= truth, truth <= result["high"]
         tally["low_ok"] += low_ok
@@ -73,11 +69,12 @@ def check_gate(scenario, tasks, repeats, allowed_drop, trials, seed):
         tally["plain_pass"] += plain_low > -allowed_drop
         tally["fail"] += result["verdict"] == FAIL
         tally["pass"] += result["verdict"] == PASS
-        tally["naive_fail"] += runs_as_units_p(diffs, repeats) <= ALPHA
+        # The mistake to avoid: treat every run as a task of its own.
+        tally["naive_fail"] += sign_flip_p(by_run.ravel()) <= ALPHA
     return {
         "scenario": scenario, "tasks": tasks, "repeats": repeats, "allowed_drop": allowed_drop,
         "trials": trials, **{k: round(float(v) / trials, 4) for k, v in tally.items()},
-    }  # fmt: skip
+    }
 
 
 def fit_pass_chances(passes, repeats):
@@ -107,7 +104,7 @@ def verdict_chances(passes, repeats, tasks, drop, allowed_drop, trials, seed):
         x = rng.choice(passes, tasks)
         before = rng.beta(a + x, b + repeats - x)
         after = np.where(rng.random(tasks) < share_broken, 0.0, before)
-        verdict = decide(draw_diffs(rng, before, after, repeats), repeats, allowed_drop)["verdict"]
+        verdict = decide(draw_diffs(rng, before, after, repeats).sum(axis=1), repeats, allowed_drop)["verdict"]
         if verdict in counts:
             counts[verdict] += 1
     return {"pass": counts[PASS] / trials, "fail": counts[FAIL] / trials}

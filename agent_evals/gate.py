@@ -31,7 +31,7 @@ def pass_counts(run):
 def pair(baseline, candidate):
     """Task ids and the per-task difference in passes."""
     for field, meaning in (("tasks_version", "task sets"), ("split", "splits"), ("source", "sources"),
-                           ("repeats", "numbers of repeats")):  # fmt: skip
+                           ("repeats", "numbers of repeats")):
         if baseline[field] != candidate[field]:
             raise NotComparable(f"different {meaning}: {baseline[field]} and {candidate[field]}")
     before, after = pass_counts(baseline), pass_counts(candidate)

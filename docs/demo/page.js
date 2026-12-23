@@ -138,8 +138,8 @@ function drawPower() {
   const row = summary.detectable.find((d) => d.tasks === state.size && d.allowed_drop === state.drop);
   const smallest = row.smallest_detectable_points;
   const finds = smallest
-    ? `${smallest} points is the smallest drop that ${state.size} tasks would fail 80% of the time.`
-    : `No drop of any size would be failed 80% of the time with ${state.size} tasks.`;
+    ? `With ${state.size} tasks, the gate catches a real drop of ${smallest} points at least 80% of the time.`
+    : `With ${state.size} tasks, no drop is caught 80% of the time.`;
   $("power").replaceChildren(
     el("strong", {}, finds),
     ` An unchanged agent would pass ${percent(row.unchanged.pass)} of the time and fail ` +
@@ -263,7 +263,12 @@ function drawTable() {
 const gateOf = (name) => summary.configs[name].gate;
 const verdictAt = (name, size) => loaded[name].verdicts.find((v) => v.tasks === size && v.allowed_drop === summary.allowed_drop);
 const detects = (size) => summary.detectable.find((d) => d.tasks === size && d.allowed_drop === summary.allowed_drop).smallest_detectable_points;
-/* STEPS */
+const STEPS = [
+  {
+    set: { candidate: "short-prompt" }, show: "gate", next: "Use fewer tasks",
+    text: () => "Someone cut the agent’s prompt to three lines to save tokens. TODO",
+  },
+];
 
 async function showStep(number) {
   step = number;
@@ -276,11 +281,13 @@ async function showStep(number) {
   $("next").textContent = step === STEPS.length - 1 ? "Finish" : current.next;
   $("next").disabled = false;
   $("guide").hidden = false;
+  document.body.classList.add("guided");
   $(current.show).scrollIntoView({ block: "start" });
 }
 
 function leaveGuide() {
   $("guide").hidden = true;
+  document.body.classList.remove("guided");
   step = -1;
   $("start").focus({ preventScroll: true });
 }

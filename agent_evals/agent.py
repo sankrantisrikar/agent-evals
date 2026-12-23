@@ -63,7 +63,7 @@ def run_episode(task, config_name, config, repeat, model, world):
             "temperature": config.get("temperature", TEMPERATURE),
             "max_tokens": MAX_TOKENS,
             "seed": seed_for(config_name, task["id"], repeat, step),
-        })  # fmt: skip
+        })
         cost["model_calls"] += 1
         cost["model_ms"] += reply["ms"]
         if "error" in reply:

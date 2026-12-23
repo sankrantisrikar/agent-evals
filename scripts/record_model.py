@@ -44,7 +44,7 @@ class Server:
             port = s.getsockname()[1]
         self.url = f"http://127.0.0.1:{port}"
         self.command = [binary, "-m", str(model_file), "--host", "127.0.0.1", "--port", str(port), "--jinja",
-                        "-ngl", "99", "-c", str(4096 * WORKERS), "-np", str(WORKERS)]  # fmt: skip
+                        "-ngl", "99", "-c", str(4096 * WORKERS), "-np", str(WORKERS)]
 
     def __enter__(self):
         self.process = subprocess.Popen(self.command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

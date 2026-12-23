@@ -29,7 +29,7 @@ def points(fraction):
 def show(result, baseline, candidate):
     print(f"{candidate} against {baseline}: {result['tasks']} tasks, {result['repeats']} runs each")
     print(f"  change      {points(result['change'])} points, "
-          f"90% interval {points(result['low'])} to {points(result['high'])}")  # fmt: skip
+          f"90% interval {points(result['low'])} to {points(result['high'])}")
     print(f"  gate line   {points(-result['allowed_drop'])} points")
     print(f"  tasks       {result['worse_tasks']} worse, {result['better_tasks']} better")
     print(f"  exact test  p = {result['p_worse']:.4f}, the chance that an unchanged agent looks this bad")
@@ -41,7 +41,7 @@ def show_power(passes, repeats, tasks, allowed_drop):
     unchanged = simulate.verdict_chances(passes, repeats, tasks, 0, allowed_drop, 1000, 13)
     found = f"{smallest} points" if smallest else "none: no drop is found 80% of the time"
     print(f"  {tasks:>4} tasks: smallest drop found 80% of the time: {found}; "
-          f"an unchanged agent passes {100 * unchanged['pass']:.0f}% of the time")  # fmt: skip
+          f"an unchanged agent passes {100 * unchanged['pass']:.0f}% of the time")
     return smallest
 
 
@@ -54,7 +54,7 @@ def read_run(path):
         e.setdefault("repeat", 0)
     repeats = 1 + max((e["repeat"] for e in episodes), default=0)
     return {"config": str(path), "split": "file", "tasks_version": "file", "source": "file",
-            "repeats": repeats, "episodes": episodes}  # fmt: skip
+            "repeats": repeats, "episodes": episodes}
 
 
 def gate(baseline, candidate, args):

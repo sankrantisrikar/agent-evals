@@ -14,7 +14,7 @@ DEV_PER_FAMILY = 10
 FAMILIES = (
     "order_status", "order_total", "compare_orders", "refund_allowed", "refund_too_late",
     "cancel", "missing_order", "stock", "stock_two_sites", "shipping",
-)  # fmt: skip
+)
 
 _FIRST = ("Brass", "Folding", "Marine", "Compact", "Heavy", "Sealed", "Twin", "Coastal", "Rigid", "Quick")
 _SECOND = ("Cleat", "Bilge Pump", "Anchor Chain", "Deck Lamp", "Winch Handle", "Fuel Filter", "Rope Clutch")
@@ -74,27 +74,27 @@ def _make(family, rng, orders, products):
     if family == "order_status":
         o = orders.add()
         ask = say(("What is the status of order {}?", "Where is my order {}? I only need its status.",
-                   "Can you check the status of {}?"))  # fmt: skip
+                   "Can you check the status of {}?"))
         return ask.format(o["order_id"]), {"word": o["status"]}, []
     if family == "order_total":
         o = orders.add()
         ask = say(("What is the total price of the items in order {}?",
                    "How much do all the items in order {} cost together?",
-                   "Add up the items in order {} for me."))  # fmt: skip
+                   "Add up the items in order {} for me."))
         return ask.format(o["order_id"]), {"number": _total(o)}, []
     if family == "compare_orders":
         a, b = orders.add(), orders.add()
         while _total(a) == _total(b):
             b = orders.add()
         ask = say(("Which order has the higher item total, {} or {}? Give the order number.",
-                   "Between orders {} and {}, which one cost more? Give the order number."))  # fmt: skip
+                   "Between orders {} and {}, which one cost more? Give the order number."))
         best = a if _total(a) > _total(b) else b
         return ask.format(a["order_id"], b["order_id"]), {"order": best["order_id"]}, []
     if family in ("refund_allowed", "refund_too_late"):
         allowed = family == "refund_allowed"
         o = orders.add("delivered", rng.randrange(1, 31) if allowed else rng.randrange(31, 120))
         ask = say(("Please refund order {}.", "I want my money back for order {}.",
-                   "Order {} was not what I expected. Refund it, please."))  # fmt: skip
+                   "Order {} was not what I expected. Refund it, please."))
         actions = [["issue_refund", o["order_id"]]] if allowed else []
         return ask.format(o["order_id"]), {"word": "done" if allowed else "denied"}, actions
     if family == "cancel":
@@ -114,12 +114,12 @@ def _make(family, rng, orders, products):
     if family == "stock_two_sites":
         a, b = rng.sample(WAREHOUSES, 2)
         ask = say(("How many units of the {} do the {} and {} warehouses have together?",
-                   "Total stock of {} across {} and {}?"))  # fmt: skip
+                   "Total stock of {} across {} and {}?"))
         return ask.format(p["name"], a, b), {"number": p["stock"][a] + p["stock"][b]}, []
     quantity, zone = rng.randrange(2, 9), say(tuple(ZONES))
     base, per_kg = ZONES[zone]
     ask = say(("What does it cost to ship {} units of the {} to the {} zone?",
-               "Shipping price for {} x {}, {} zone?"))  # fmt: skip
+               "Shipping price for {} x {}, {} zone?"))
     price = round(base + per_kg * quantity * p["weight_kg"]) / 100
     return ask.format(quantity, p["name"], zone), {"number": price}, []
 
@@ -143,7 +143,7 @@ def generate(seed=SEED):
                 "question": question,
                 "answer": answer,
                 "actions": actions,
-            })  # fmt: skip
+            })
             made += 1
     return {"products": products, "orders": orders.by_id}, tasks
 

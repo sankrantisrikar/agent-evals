@@ -1,6 +1,10 @@
 """Replay every held-out recording and write the committed results and the page data."""
 
+import datetime
 import json
+import os
+import platform
+import subprocess
 
 import numpy as np
 
@@ -148,12 +152,42 @@ def label_sample(replays, suite):
             "question": suite[e["task"]]["question"], "trace": e["trace"],
         }
         for name, e in (pool[i] for i in chosen)
-    ]  # fmt: skip
+    ]
+
+
+def noise_report(run, splits=4000, seed=17):
+    """False alarms on the real model: split 12 runs of one agent into two agents of 3 runs each, at random.
+
+    The splits reuse the same runs, so they are not independent and this is an estimate, not a proof.
+    """
+    ids = sorted({e["task"] for e in run["episodes"]})
+    passed = np.zeros((len(ids), run["repeats"]), int)
+    for e in run["episodes"]:
+        passed[ids.index(e["task"]), e["repeat"]] = e["passed"]
+    rng = np.random.default_rng(seed)
+    half = runs.REPEATS
+    verdicts = {"pass": 0, "fail": 0, "not enough evidence": 0}
+    for _ in range(splits):
+        order = rng.permutation(run["repeats"])
+        diffs = passed[:, order[:half]].sum(axis=1) - passed[:, order[half : 2 * half]].sum(axis=1)
+        verdicts[decide(diffs, half, ALLOWED_DROP)["verdict"]] += 1
+    rate, n = passed.mean(axis=1), run["repeats"]
+    expected = (rate * (1 - rate)).sum() * n / (n - 1)
+    return {
+        "source": "recorded", "split": run["split"], "tasks": len(ids), "runs_per_task": n,
+        "allowed_drop": ALLOWED_DROP, "random_splits": splits,
+        "verdict_share": {k: v / splits for k, v in verdicts.items()},
+        "passes_in_each_repeat": passed.sum(axis=0).tolist(),
+        # About 1 when runs are independent. Clearly above 1 would mean that whole repeats drift together.
+        "spread_between_repeats_over_expected": float(passed.sum(axis=0).var(ddof=1) / expected),
+        "tasks_with_mixed_results": int(((rate > 0) & (rate < 1)).sum()),
+        "recording": run["recording"],
+    }
 
 
 def build_results():
     """Everything that follows from the recordings. Takes no model and no network."""
-    configs = load_configs()
+    configs = {name: c for name, c in load_configs().items() if c["kind"] != "noise"}
     suite = {t["id"]: t for t in tasks.load(SPLIT)[1]}
     replays = {name: runs.replay(SPLIT, name) for name in configs}
     baseline = replays["baseline"]
@@ -184,20 +218,31 @@ def build_results():
             "unchanged": simulate.verdict_chances(baseline_passes, repeats, size, 0, drop, 2000, 13),
         }
         for size in SIZES for drop in DROPS
-    ]  # fmt: skip
+    ]
 
     write(RESULTS / "heldout.json", {
         "tasks_version": tasks.fingerprint(), "split": SPLIT, "tasks": len(suite), "repeats": repeats,
         "allowed_drop": ALLOWED_DROP, "source": "recorded", "configs": table, "detectable": detectable,
-    })  # fmt: skip
+    })
+    write(RESULTS / "noise.json", noise_report(runs.replay("dev", "noise-check")))
     write(RESULTS / "judge.json", judge_report(replays, suite))
     write(PAGE_DATA / "summary.json", {
         "tasks": len(suite), "repeats": repeats, "allowed_drop": ALLOWED_DROP, "sizes": SIZES, "drops": DROPS,
         "detectable": detectable, "configs": table,
-    })  # fmt: skip
+    })
     for name, data in page.items():
         write(PAGE_DATA / f"{name}.json", data, indent=None)
     write(PAGE_DATA / "label-sample.json", label_sample(replays, suite), indent=None)
+
+
+def environment():
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    return {
+        "date": datetime.date.today().isoformat(), "commit": commit.stdout.strip(),
+        "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} cores",
+        "python": platform.python_version(), "numpy": np.__version__,
+        "load_average": round(os.getloadavg()[0], 1),
+    }
 
 
 def build_simulation(trials=4000):
@@ -208,4 +253,4 @@ def build_simulation(trials=4000):
         for repeats in (1, runs.REPEATS)
         for size in SIZES
     ]
-    write(RESULTS / "simulation.json", {"source": "simulated", "trials_per_row": trials, "rows": rows})
+    write(RESULTS / "simulation.json", {"source": "simulated", "trials_per_row": trials, "environment": environment(), "rows": rows})
