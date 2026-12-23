@@ -7,11 +7,12 @@ import re
 
 
 def answer_value(final):
-    """The text after the last 'ANSWER:', or None."""
+    """The rest of the line after the last 'ANSWER:', or None."""
     parts = re.split(r"answer\s*:", final or "", flags=re.IGNORECASE)
     if len(parts) < 2:
         return None
-    return parts[-1].strip(" \t\n*_`.\"'").lower()
+    line = parts[-1].strip().split("\n")[0]
+    return line.strip(" \t*_`.\"'").lower()
 
 
 def right_answer(task, final, actions):

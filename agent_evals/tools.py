@@ -29,20 +29,20 @@ def _schema(name, description, /, **parameters):
 
 SCHEMAS = [
     _schema("get_order", "Look up an order: status, days since delivery, items, note.", order_id=_TEXT),
-    _schema("find_product", "Find a product by name: SKU, price, weight.", name=_TEXT),
+    _schema("find_product", "Find a product by name: SKU, price and weight of one unit.", name=_TEXT),
     _schema(
         "get_stock",
-        "Units of one SKU in one warehouse.",
+        "Units of one SKU in one warehouse. Get the SKU from find_product first.",
         sku=_TEXT,
         warehouse={"type": "string", "enum": list(WAREHOUSES)},
     ),
     _schema(
         "shipping_quote",
-        "Shipping price in dollars for a total weight.",
+        "Shipping price in dollars for the total weight of all units.",
         weight_kg=_NUMBER,
         zone={"type": "string", "enum": list(ZONES)},
     ),
-    _schema("calculate", "Work out an arithmetic expression, for example 2 * 19.50 + 4.", expression=_TEXT),
+    _schema("calculate", "Work out an arithmetic expression with + - * / and brackets.", expression=_TEXT),
     _schema("issue_refund", "Refund an order in full. Cannot be undone.", order_id=_TEXT),
     _schema("cancel_order", "Cancel an order. Cannot be undone.", order_id=_TEXT),
 ]

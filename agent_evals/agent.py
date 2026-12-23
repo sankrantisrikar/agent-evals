@@ -60,7 +60,7 @@ def run_episode(task, config_name, config, repeat, model, world):
             "model": config["model"],
             "messages": messages,
             "tools": tools,
-            "temperature": TEMPERATURE,
+            "temperature": config.get("temperature", TEMPERATURE),
             "max_tokens": MAX_TOKENS,
             "seed": seed_for(config_name, task["id"], repeat, step),
         })  # fmt: skip
@@ -98,11 +98,20 @@ def _assistant_message(reply, step):
         {
             "id": f"call_{step}_{number}",
             "type": "function",
-            "function": {"name": c["name"], "arguments": c["arguments"]},
+            "function": {"name": c["name"], "arguments": _valid_json(c["arguments"])},
         }
         for number, c in enumerate(reply["tool_calls"])
     ]
     return {"role": "assistant", "content": reply["content"], "tool_calls": calls}
+
+
+def _valid_json(arguments):
+    """The server rejects a history that holds broken JSON, so the model sees {} and an error result."""
+    try:
+        json.loads(arguments)
+    except json.JSONDecodeError:
+        return "{}"
+    return arguments
 
 
 def _run_tool(toolbox, call):

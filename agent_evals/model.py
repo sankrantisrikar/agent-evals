@@ -41,7 +41,8 @@ class LiveModel:
         except TimeoutError:
             return {"error": f"model timeout after {self.timeout} s", "ms": self.timeout * 1000}
         except urllib.error.HTTPError as error:
-            return {"error": f"model error {error.code}", "ms": _elapsed(start)}
+            detail = error.read().decode(errors="replace")[:300]
+            return {"error": f"model error {error.code}: {detail}", "ms": _elapsed(start)}
         except (urllib.error.URLError, ConnectionError) as error:
             # The server is gone. Stop, or an outage would be recorded as bad answers.
             raise CassetteError(f"model server not reachable: {error}") from error
